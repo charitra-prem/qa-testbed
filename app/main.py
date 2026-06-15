@@ -38,3 +38,11 @@ def add_item(item: Item):
     new = {"id": len(_items) + 1, "text": item.text}
     _items.append(new)
     return new
+
+
+@app.get("/api/items/{item_id}")
+def get_item(item_id: int):
+    for item in _items:
+        if item["id"] == item_id:
+            return item
+    return JSONResponse(status_code=404, content={"detail": "Item not found"})
