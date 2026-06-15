@@ -16,6 +16,12 @@ def test_index_renders():
     assert "counter" in r.text.lower()
 
 
+def test_counter_button_is_green():
+    r = client.get("/")
+    assert "#2f9e44" in r.text
+    assert "#5c7cfa" not in r.text
+
+
 def test_get_items():
     r = client.get("/api/items")
     assert r.status_code == 200
