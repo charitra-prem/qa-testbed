@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>QA Testbed</title>
+<style>
+  :root { --primary: #5c7cfa; --bg: #fafafa; --text: #1a1a1a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 2rem; background: var(--bg); color: var(--text);
+         font: 16px/1.5 -apple-system, system-ui, sans-serif; }
+  header { margin-bottom: 1.5rem; }
+  h1 { margin: 0 0 .25rem; font-size: 1.5rem; }
+  .sub { color: #666; font-size: .9rem; }
+  main { max-width: 480px; }
+  button#counter {
+    background: #5c7cfa; color: white; border: none; padding: .6rem 1.2rem;
+    border-radius: 6px; font-size: 1rem; cursor: pointer; margin-bottom: 1.5rem;
+  }
+  button#counter:hover { filter: brightness(1.05); }
+  ul.todos { list-style: none; padding: 0; margin: 0; }
+  ul.todos li { padding: .6rem .8rem; background: white; border: 1px solid #eee;
+                border-radius: 4px; margin-bottom: .4rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>QA Testbed</h1>
+  <div class="sub">Tiny app exercising the autonomous engineering pipeline.</div>
+</header>
+<main>
+  <button id="counter" type="button">counter: <span id="n">0</span></button>
+  <ul class="todos">
+    {% for item in items %}<li>{{ item.text }}</li>{% endfor %}
+  </ul>
+</main>
+<script>
+  const btn = document.getElementById("counter");
+  const n = document.getElementById("n");
+  let c = 0;
+  btn.addEventListener("click", () => { c += 1; n.textContent = c; });
+</script>
+</body>
+</html>

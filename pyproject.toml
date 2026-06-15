@@ -1,0 +1,13 @@
+[project]
+name = "qa-testbed"
+version = "0.1.0"
+description = "Tiny FastAPI testbed for the autonomous engineering pipeline"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi",
+  "uvicorn[standard]",
+  "jinja2",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
